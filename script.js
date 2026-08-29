@@ -1,81 +1,73 @@
 const foods = [
-
   {
     name: "Chicken Rice",
     price: 120,
-    image: "images/chicken-rice.jpg",
-    desc: "Chicken fried rice with vegetables"
+    image: "images (1).jpeg",
+    desc: "Delicious chicken fried rice with vegetables"
   },
 
   {
     name: "Veg Puff",
     price: 20,
-    image: "images/veg-puff.jpg",
-    desc: "Crispy vegetable puff"
+    image: "maxresdefault.jpg",
+    desc: "Crispy and tasty vegetable puff"
   },
 
   {
     name: "Egg Puff",
     price: 30,
-    image: "images/egg-puff.jpg",
-    desc: "Golden puff with egg filling"
+    image: "kerala egg puffs recipe 500x500.jpg",
+    desc: "Golden crispy egg puff"
   },
 
   {
     name: "Water Bottle",
     price: 20,
-    image: "images/water.jpg",
-    desc: "Chilled drinking water"
+    image: "images.jpeg",
+    desc: "Fresh drinking water"
   },
 
   {
     name: "Parotta",
     price: 40,
-    image: "images/parotta.jpg",
-    desc: "Flaky South Indian parotta"
+    image: "kerala-parotta.jpg",
+    desc: "Soft and flaky South Indian parotta"
   },
 
   {
     name: "Pongal",
     price: 60,
-    image: "images/pongal.jpg",
-    desc: "Soft and comforting pongal"
+    image: "ven-pongal-3.jpg",
+    desc: "Hot and delicious South Indian pongal"
   },
 
   {
     name: "Veg Rice",
     price: 90,
-    image: "images/veg-rice.jpg",
-    desc: "Colourful vegetable fried rice"
+    image: "veg-fried-rice.jpg",
+    desc: "Fresh vegetable fried rice"
   }
-
 ];
-
 
 let cart = [];
 
 const grid = document.getElementById("menuGrid");
 
-
 grid.innerHTML = foods.map((food, index) => `
-
   <article class="food-card">
 
     <img
       class="food-img"
       src="${food.image}"
       alt="${food.name}"
+      onerror="this.style.display='none'"
     >
 
     <h3>${food.name}</h3>
 
-    <p class="desc">
-      ${food.desc}
-    </p>
+    <p class="desc">${food.desc}</p>
 
-    <div class="price">
-      ₹${food.price}
-    </div>
+    <div class="price">₹${food.price}</div>
 
     <button
       class="add"
@@ -85,7 +77,6 @@ grid.innerHTML = foods.map((food, index) => `
     </button>
 
   </article>
-
 `).join("");
 
 
@@ -94,6 +85,7 @@ function addToCart(index) {
   cart.push(foods[index]);
 
   renderCart();
+
 }
 
 
@@ -102,6 +94,7 @@ function removeItem(index) {
   cart.splice(index, 1);
 
   renderCart();
+
 }
 
 
@@ -110,26 +103,25 @@ function renderCart() {
   document.getElementById("cartCount").textContent =
     cart.length;
 
-
   const total = cart.reduce(
     (sum, item) => sum + item.price,
     0
   );
 
-
   document.getElementById("total").textContent =
     total;
 
-
-  const box = document.getElementById("cartItems");
+  const box =
+    document.getElementById("cartItems");
 
 
   if (cart.length === 0) {
 
-    box.innerHTML =
-      `<p class="empty">
+    box.innerHTML = `
+      <p class="empty">
         Your cart is empty 😋
-      </p>`;
+      </p>
+    `;
 
     return;
   }
@@ -158,6 +150,7 @@ function renderCart() {
     </div>
 
   `).join("");
+
 }
 
 
@@ -187,6 +180,7 @@ function goToPayment() {
 
   window.location.href =
     "payment.html";
+
 }
 
 
@@ -197,4 +191,5 @@ function scrollToCart() {
     .scrollIntoView({
       behavior: "smooth"
     });
+
 }
