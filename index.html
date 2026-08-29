@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Foodline | Smart Canteen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="hero">
+
+  <nav>
+    <div class="logo">🍴 Alpha <span>Foodline</span></div>
+    <button class="cart-btn" onclick="scrollToCart()">
+      🛒 Cart <b id="cartCount">0</b>
+    </button>
+  </nav>
+
+  <div class="hero-content">
+    <div>
+      <p class="badge">⚡ SMART CANTEEN</p>
+
+      <h1>
+        Good Food.<br>
+        <span>Zero Waiting.</span>
+      </h1>
+
+      <p class="subtitle">
+        Choose your favourite canteen food,
+        add it to your cart and place your order in seconds.
+      </p>
+
+      <a class="primary" href="#menu">Explore Menu →</a>
+    </div>
+
+    <div class="hero-food">🍛</div>
+  </div>
+
+</header>
+
+
+<section id="menu" class="section">
+
+  <div class="section-title">
+    <p class="mini">ALPHA FOODLINE MENU</p>
+    <h2>Fresh from the <span>Kitchen</span></h2>
+    <p class="section-sub">
+      Real menu photos • Simple ordering • Student-friendly prices
+    </p>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+
+</section>
+
+
+<section id="cart" class="order-section">
+
+  <div>
+    <p class="mini light">YOUR ORDER</p>
+
+    <h2>
+      Ready when <span>you are.</span>
+    </h2>
+
+    <p class="muted">
+      Add your food, check the total and continue
+      to the demo UPI payment screen.
+    </p>
+  </div>
+
+  <div class="cart-card">
+
+    <div id="cartItems">
+      <p class="empty">Your cart is empty 😋</p>
+    </div>
+
+    <div class="total">
+      <span>Total</span>
+      <strong>₹<span id="total">0</span></strong>
+    </div>
+
+    <button class="primary full" onclick="goToPayment()">
+      Continue to Payment 💳
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="section-title">
+    <p class="mini">HOW IT WORKS</p>
+    <h2>Order in <span>3 Steps</span></h2>
+  </div>
+
+  <div class="step-grid">
+
+    <div class="step">
+      <b>01</b>
+      <div>📱</div>
+      <h3>Choose</h3>
+      <p>Select your favourite item.</p>
+    </div>
+
+    <div class="step">
+      <b>02</b>
+      <div>🛒</div>
+      <h3>Order</h3>
+      <p>Add items and confirm your cart.</p>
+    </div>
+
+    <div class="step">
+      <b>03</b>
+      <div>✨</div>
+      <h3>Collect</h3>
+      <p>Pay and collect when ready.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer>
+  © 2026 Alpha Foodline · Smart Canteen Project
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
